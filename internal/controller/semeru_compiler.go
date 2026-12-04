@@ -555,7 +555,7 @@ func (r *ReconcileWebSphereLiberty) reconcileSemeruCMCertificate(wlva *wlv1.WebS
 	err = r.CreateOrUpdate(svcCert, wlva, func() error {
 		svcCert.Labels = wlva.GetLabels()
 		svcCert.Labels[getSemeruGenerationLabelName(wlva)] = getGeneration(wlva)
-		svcCert.Spec.IssuerRef = certmanagermetav1.ObjectReference{
+		svcCert.Spec.IssuerRef = certmanagermetav1.IssuerReference{
 			Name: "wlo-ca-issuer",
 		}
 		if customIssuerFound {
