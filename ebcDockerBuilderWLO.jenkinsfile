@@ -85,12 +85,12 @@ timestamps {
 // Clone the git repo and stash it, so that the jenkins agent machine can grab it later
 def gitCloneAndStash() {
    dir('websphere-liberty-operator') {
-      git branch: "main", url: "git@github.com:${scriptOrg}/websphere-liberty-operator.git"
+      git branch: "main", url: "https://github.com/${scriptOrg}/websphere-liberty-operator.git"
       sh "git checkout ${RELEASE_TARGET}"
    }
    if (params.PIPELINE_TYPE == "SPS") {
       dir('websphere-liberty-operator-sps-config') {
-         git branch: "main", url: "git@github.ibm.com:websphere-operators-sps/websphere-liberty-operator-sps-config.git"
+         git branch: "main", url: "https://github.ibm.com/websphere-operators-sps/websphere-liberty-operator-sps-config.git"
          sh "git checkout ${COMMON_OPERATORS_BRANCH}"
       }
       sh "mkdir websphere-liberty-operator/operators"
@@ -98,7 +98,7 @@ def gitCloneAndStash() {
    }
    else {
       dir('operators') {
-         git branch: "main", url: "git@github.ibm.com:websphere/operators.git"
+         git branch: "main", url: "https://github.ibm.com/websphere/operators.git"
          sh "git checkout ${COMMON_OPERATORS_BRANCH}"
       }
       sh "cp -rf operators websphere-liberty-operator/"
@@ -122,7 +122,7 @@ def void doWork(){
 def void ebcDemand(){
    buildName executionId
    //cleanWs()
-   git branch: ebcBranch, url:'git@github.ibm.com:elastic-build-cloud/ebc-gateway-http'
+   git branch: ebcBranch, url:'https://github.ibm.com/elastic-build-cloud/ebc-gateway-http'
    withCredentials([usernamePassword(credentialsId: 'intranetId', usernameVariable: 'intranetId_USR', passwordVariable: 'intranetId_PSW')]) {
       withEnv([
          "demandId=${executionId}",
